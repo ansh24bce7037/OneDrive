@@ -10,7 +10,10 @@
       background-color: #f4f4f9;
       display: flex;
       justify-content: center;
-      padding: 40px 20px;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
     }
     .form-container {
       background: #ffffff;
@@ -20,7 +23,7 @@
       width: 100%;
       max-width: 400px;
     }
-    .form-group {G
+    .form-group {
       margin-bottom: 16px;
     }
     label {
@@ -36,6 +39,19 @@
       border-radius: 4px;
       font-size: 14px;
       box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    textarea {
+      resize: vertical;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
     }
     button {
       width: 100%;
@@ -47,9 +63,34 @@
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.2s;
     }
     button:hover {
       background-color: #1d4ed8;
+    }
+    button[type="reset"] {
+      background-color: #e2e8f0;
+      color: #334155;
+      width: 45%;
+    }
+    button[type="reset"]:hover {
+      background-color: #cbd5e1;
+    }
+    .page-link {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+    .page-link a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .page-link a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -70,6 +111,11 @@
       </div>
 
       <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+      </div>
+
+      <div class="form-group">
         <label for="topic">Subject</label>
         <select id="topic" name="topic">
           <option value="general">General Inquiry</option>
@@ -83,9 +129,17 @@
         <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
       </div>
 
-      <button type="submit">Send Message</button>
+      <div class="button-group">
+        <button type="reset">Clear</button>
+        <button type="submit">Send Message</button>
+      </div>
 
     </form>
+
+    <!-- Replace the href link and text below with your own page URL -->
+    <div class="page-link">
+      Back to <a href="https://your-page-link.com" target="_blank" rel="noopener noreferrer">My Page</a>
+    </div>
   </div>
 
 </body>
